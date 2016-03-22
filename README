@@ -20,15 +20,19 @@ signing boot images.
 
  bvb_sha.h, bvb_sha{256, 512}.c
 
-   Code for calculating SHA-256 and SHA-512.
+   Code for calculating SHA-256 and SHA-512. Only to be used internally.
 
  bvb_rsa.h, bvb_rsa.c
 
-   Code for verifying RSA signatures.
+   Code for verifying RSA signatures. Only to be used internally.
 
  bvb_util.[ch]
 
    Various utility code.
+
+ bvb_util_internal.h
+
+   Utility code used by bvb internals.
 
  bvb_sysdeps.h
 
@@ -77,6 +81,16 @@ environments without the standard C library and runtime.
 If the BVB_ENABLE_DEBUG preprocessor symbol is set, the code will
 include useful debug information and run-time checks. Production
 builds should not use this.
+
+The preprocessor symbol BVB_REFIMPL_COMPILATION should be set when
+compiling the code. The code must be compiled into a separate library.
+
+Applications using the compiled library must only include the
+bvb_refimpl.h file (which will include all public interfaces) and must
+not have the BVB_REFIMPL_COMPILATION preprocessor symbol set. This is
+to ensure that internal code that may be change in the future (for
+example bvb_sha.[ch] and bvb_rsa.[ch]) will not be visible to
+application code.
 
 -- COMPATIBILITY NOTES
 
@@ -140,7 +154,8 @@ BOARD_BVB_ROLLBACK_INDEX variable:
 
 If this is not set, the rollback index defaults to 0.
 
-Additionally, the variables BOARD_BVB_MAKE_BOOT_IMAGE_ARGS and
-BOARD_BVB_SIGN_BOOT_IMAGE_ARGS can be used to specify additional
-options passed to respectively 'bvbtool make_boot_image' and 'bvbtool
-sign_boot_image'.
+Additionally, the variables BOARD_BVB_MAKE_BOOT_IMAGE_ARGS,
+BOARD_BVB_SIGN_BOOT_IMAGE_ARGS, and BOARD_BVB_ADD_IMAGE_HASHES_ARGS
+can be used to specify additional options passed to respectively
+'bvbtool make_boot_image', 'bvbtool sign_boot_image', and 'bvbtool
+add_image_hashes'.

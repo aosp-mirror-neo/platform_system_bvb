@@ -19,6 +19,14 @@
  * found in the LICENSE file.
  */
 
+#ifdef BVB_INSIDE_BVB_REFIMPL_H
+#error "You can't include bvb_rsa.h in the public header bvb_refimpl.h."
+#endif
+
+#ifndef BVB_REFIMPL_COMPILATION
+#error "Never include this file, it may only be used from internal bvb code."
+#endif
+
 #ifndef BVB_RSA_H_
 #define BVB_RSA_H_
 

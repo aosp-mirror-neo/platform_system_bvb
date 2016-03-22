@@ -25,9 +25,7 @@
 #include <base/strings/stringprintf.h>
 
 #include "bvb_unittest_util.h"
-#include "bvb_util.h"
-#include "bvb_verify.h"
-#include "bvb_property.h"
+#include "bvb_refimpl.h"
 
 class BvbToolTest : public BaseBvbToolTest {
 public:

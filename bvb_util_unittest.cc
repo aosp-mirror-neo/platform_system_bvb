@@ -18,7 +18,10 @@
 
 #include <gtest/gtest.h>
 
-#include "bvb_util.h"
+#include "bvb_refimpl.h"
+
+#define BVB_REFIMPL_COMPILATION
+#include "bvb_util_internal.h"
 
 TEST(UtilTest, BootImageHeaderByteswap)
 {

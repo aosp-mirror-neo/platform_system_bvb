@@ -14,6 +14,10 @@
  * limitations under the License.
  */
 
+#if !defined (BVB_INSIDE_BVB_REFIMPL_H) && !defined (BVB_REFIMPL_COMPILATION)
+#error "Never include this file directly, include bvb_refimpl.h instead."
+#endif
+
 #ifndef BVB_PROPERTY_H_
 #define BVB_PROPERTY_H_
 

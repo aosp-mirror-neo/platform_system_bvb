@@ -14,11 +14,14 @@
  * limitations under the License.
  */
 
+#if !defined (BVB_INSIDE_BVB_REFIMPL_H) && !defined (BVB_REFIMPL_COMPILATION)
+#error "Never include this file directly, include bvb_refimpl.h instead."
+#endif
+
 #ifndef BVB_UTIL_H_
 #define BVB_UTIL_H_
 
 #include "bvb_boot_image_header.h"
-#include "bvb_rsa.h"
 #include "bvb_sysdeps.h"
 
 #ifdef __cplusplus
