@@ -20,9 +20,6 @@
 
 #include "bvb_refimpl.h"
 
-#define BVB_REFIMPL_COMPILATION
-#include "bvb_util_internal.h"
-
 TEST(UtilTest, BootImageHeaderByteswap)
 {
   BvbBootImageHeader h;

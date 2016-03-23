@@ -27,7 +27,6 @@
 #include "bvb_rsa.h"
 #include "bvb_sha.h"
 #include "bvb_util.h"
-#include "bvb_util_internal.h"
 
 typedef struct Key {
   unsigned int len;  /* Length of n[] in number of uint32_t */

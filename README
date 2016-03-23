@@ -30,10 +30,6 @@ signing boot images.
 
    Various utility code.
 
- bvb_util_internal.h
-
-   Utility code used by bvb internals.
-
  bvb_sysdeps.h
 
    Declarations of system dependencies expected to be provided by the
