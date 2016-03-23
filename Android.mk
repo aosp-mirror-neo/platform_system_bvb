@@ -51,13 +51,13 @@ LOCAL_CFLAGS := $(bvb_common_cflags) -DBVB_ENABLE_DEBUG -DBVB_REFIMPL_COMPILATIO
 LOCAL_LDFLAGS := $(bvb_common_ldflags)
 LOCAL_C_INCLUDES :=
 LOCAL_SRC_FILES := \
-    bvb_property.c \
-    bvb_rsa.c \
-    bvb_sha256.c \
-    bvb_sha512.c \
-    bvb_sysdeps_stub.c \
-    bvb_util.c \
-    bvb_verify.c
+    refimpl/bvb_property.c \
+    refimpl/bvb_rsa.c \
+    refimpl/bvb_sha256.c \
+    refimpl/bvb_sha512.c \
+    refimpl/bvb_sysdeps_stub.c \
+    refimpl/bvb_util.c \
+    refimpl/bvb_verify.c
 include $(BUILD_HOST_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
@@ -68,7 +68,7 @@ LOCAL_CLANG := true
 LOCAL_CFLAGS := $(bvb_common_cflags)
 LOCAL_CPPFLAGS := $(bvb_common_cppflags)
 LOCAL_LDFLAGS := $(bvb_common_ldflags)
-LOCAL_C_INCLUDES := external/gtest/include
+LOCAL_C_INCLUDES := $(LOCAL_PATH)/refimpl external/gtest/include
 LOCAL_STATIC_LIBRARIES := \
     libbvb_refimpl \
     libgmock_host \

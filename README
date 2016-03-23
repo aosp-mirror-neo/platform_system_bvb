@@ -5,57 +5,39 @@ signing boot images.
 
 -- FILES AND DIRECTORIES
 
- bvb_boot_image.h
+ refimpl/
 
-   The specification for a Brillo Boot Image as a C header file.
+   The reference implementation for boot image verification and A/B
+   selection is in the refimpl sub-directory.
 
- bvb_verify.[ch]
+   Part of this code is considered internal to the reference
+   implementation and should not be used outside it. This includes the
+   bvb_rsa.[ch] and bvb_sha.[ch] files.
 
-   Code for cryptographically verifying a Brillo Boot Image.
-
- bvb_property.[ch]
-
-   Code for looking up properties (key/value pairs) embedded in the
-   boot image.
-
- bvb_sha.h, bvb_sha{256, 512}.c
-
-   Code for calculating SHA-256 and SHA-512. Only to be used internally.
-
- bvb_rsa.h, bvb_rsa.c
-
-   Code for verifying RSA signatures. Only to be used internally.
-
- bvb_util.[ch]
-
-   Various utility code.
-
- bvb_sysdeps.h
-
-   Declarations of system dependencies expected to be provided by the
-   platform the reference implementation is used by. If the platform
-   provides the standard C runtime you can use bvb_sysdeps_stub.c.
-
- bvb_sysdeps_stub.c
-
-   An implementation of system dependencies for the standard C runtime.
+   System dependencies expected to be provided by the platform is
+   defined in bvb_sysdeps.h. If the platform provides the standard C
+   runtime bvb_sysdeps_stub.c can be used.
 
  Android.mk
 
    Build instructions for building the reference implementation and
    associated unit tests.
 
- bvb_*_unittest.cc
+ bvb_util_unittest.cc, bvb_verify_unittest.cc, bvb_unittest_util.h
 
    Unit tests for the reference implementation.
 
- test/
+ bvbtool_unittest.cc
 
-   Contains test data used in unit tests.
+   Unit tests for bvbtool.
 
  bvbtool
 
    A tool written in Python for working with Brillo boot images.
+
+ test/
+
+   Contains test data used in unit tests.
 
 -- AUDIENCE AND PORTABILITY NOTES
 
@@ -82,15 +64,15 @@ The preprocessor symbol BVB_REFIMPL_COMPILATION should be set when
 compiling the code. The code must be compiled into a separate library.
 
 Applications using the compiled library must only include the
-bvb_refimpl.h file (which will include all public interfaces) and must
-not have the BVB_REFIMPL_COMPILATION preprocessor symbol set. This is
-to ensure that internal code that may be change in the future (for
-example bvb_sha.[ch] and bvb_rsa.[ch]) will not be visible to
-application code.
+refimpl/bvb_refimpl.h file (which will include all public interfaces)
+and must not have the BVB_REFIMPL_COMPILATION preprocessor symbol
+set. This is to ensure that internal code that may be change in the
+future (for example refimpl/bvb_sha.[ch] and refimpl/bvb_rsa.[ch])
+will not be visible to application code.
 
 -- COMPATIBILITY NOTES
 
-The Brillo Boot Image structure (as defined in bvb_boot_image.h)
+The Brillo Boot Image structure (as defined in refimpl/bvb_boot_image.h)
 guarantees forwards- and backwards-compatibility provided the major
 version does not change.
 
