@@ -47,7 +47,7 @@ LOCAL_MODULE := libbvb_refimpl
 LOCAL_MODULE_HOST_OS := linux
 LOCAL_MODULE_CLASS := STATIC_LIBRARIES
 LOCAL_CLANG := true
-LOCAL_CFLAGS := $(bvb_common_cflags) -DBVB_ENABLE_DEBUG -DBVB_REFIMPL_COMPILATION
+LOCAL_CFLAGS := $(bvb_common_cflags) -fno-stack-protector -DBVB_ENABLE_DEBUG -DBVB_REFIMPL_COMPILATION
 LOCAL_LDFLAGS := $(bvb_common_ldflags)
 LOCAL_C_INCLUDES :=
 LOCAL_SRC_FILES := \
@@ -55,9 +55,20 @@ LOCAL_SRC_FILES := \
     refimpl/bvb_rsa.c \
     refimpl/bvb_sha256.c \
     refimpl/bvb_sha512.c \
-    refimpl/bvb_sysdeps_stub.c \
     refimpl/bvb_util.c \
     refimpl/bvb_verify.c
+include $(BUILD_HOST_STATIC_LIBRARY)
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := libbvb_refimpl_sysdeps
+LOCAL_MODULE_HOST_OS := linux
+LOCAL_MODULE_CLASS := STATIC_LIBRARIES
+LOCAL_CLANG := true
+LOCAL_CFLAGS := $(bvb_common_cflags) -DBVB_ENABLE_DEBUG -DBVB_REFIMPL_COMPILATION
+LOCAL_LDFLAGS := $(bvb_common_ldflags)
+LOCAL_C_INCLUDES :=
+LOCAL_SRC_FILES := \
+    refimpl/bvb_sysdeps_stub.c
 include $(BUILD_HOST_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
@@ -71,10 +82,20 @@ LOCAL_LDFLAGS := $(bvb_common_ldflags)
 LOCAL_C_INCLUDES := $(LOCAL_PATH)/refimpl external/gtest/include
 LOCAL_STATIC_LIBRARIES := \
     libbvb_refimpl \
+    libbvb_refimpl_sysdeps \
     libgmock_host \
     libgtest_host
 LOCAL_SHARED_LIBRARIES := \
     libchrome
-LOCAL_SRC_FILES := bvb_util_unittest.cc bvb_verify_unittest.cc bvbtool_unittest.cc
+LOCAL_SRC_FILES := \
+    bvb_util_unittest.cc \
+    bvb_verify_unittest.cc \
+    bvbtool_unittest.cc
 LOCAL_LDLIBS_linux := -lrt
 include $(BUILD_HOST_NATIVE_TEST)
+
+include $(CLEAR_VARS)
+LOCAL_SRC_FILES := bvb_refimpl_symbols_test
+LOCAL_MODULE_TAGS := debug
+LOCAL_ADDITIONAL_DEPENDENCIES := libbvb_refimpl
+include $(BUILD_HOST_PREBUILT)

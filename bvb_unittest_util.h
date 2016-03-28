@@ -17,7 +17,13 @@
 #ifndef BVB_UNITTEST_UTIL_H_
 #define BVB_UNITTEST_UTIL_H_
 
+#include <inttypes.h>
+
 #include <gtest/gtest.h>
+
+#include <base/files/file_util.h>
+#include <base/strings/string_util.h>
+#include <base/strings/stringprintf.h>
 
 /* Utility macro to run the command expressed by the printf()-style string
  * |command_format| using the system(3) utility function. Will assert unless
