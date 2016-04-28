@@ -164,8 +164,9 @@ BvbVerifyResult bvb_verify_boot_image(const uint8_t* data,
     goto out;
   }
 
+  uintptr_t data_ptr = (uintptr_t) data;
   /* Ensure passed in memory doesn't wrap. */
-  if (!bvb_safe_add(NULL, (uint64_t) data, length)) {
+  if (!bvb_safe_add(NULL, (uint64_t) data_ptr, length)) {
     bvb_debug("Boot image location and length mismatch.\n");
     goto out;
   }
